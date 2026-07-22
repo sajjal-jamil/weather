@@ -1,0 +1,241 @@
+.weather-app {
+  background: linear-gradient(to bottom, #ffffff, #87ceeb);
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.city-input {
+  flex-grow: 1;
+  padding: 12px;
+  font-size: 1em;
+  border: 2px solid #ddd;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  outline: none;
+}
+
+.search-button {
+  padding: 12px 20px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  height: auto;
+}
+
+.search-button img {
+  width: 20px;
+  height: auto;
+}
+
+.search-button:hover {
+  background-color: #0056b3;
+}
+
+.weather-icon-container {
+  margin-bottom: 20px;
+}
+
+.weather-main-icon {
+  width: 120px;
+  height: 120px;
+}
+
+.temperature {
+  font-size: 3em;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #333;
+}
+
+.location {
+  font-size: 1.5em;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.weather-details {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #f4f7fa;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.col img {
+  width: 40px;
+  height: 40px;
+}
+
+.col p {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin: 0;
+}
+
+.col span {
+  font-size: 0.9em;
+  color: #888;
+}
+
+.loading-message, .error-message {
+  font-size: 1.2em;
+  margin-top: 20px;
+}
+
+.error-message {
+  color: #dc3545;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+  .weather-app {
+    padding: 20px;
+  }
+  .weather-details {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+/* Add this to your src/weather.css file */
+
+.hourly-forecast-container {
+  display: flex;
+  overflow-x: auto; /* Enables horizontal scrolling */
+  gap: 15px;
+  padding: 15px 0;
+  white-space: nowrap; /* Prevents items from wrapping */
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #007bff #f1f1f1; /* Firefox */
+}
+
+/* For Webkit browsers (Chrome, Safari) */
+.hourly-forecast-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hourly-forecast-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.hourly-forecast-container::-webkit-scrollbar-thumb {
+  background: #007bff;
+  border-radius: 10px;
+}
+
+.hourly-forecast-container::-webkit-scrollbar-thumb:hover {
+  background: #0056b3;
+}
+
+.hourly-item {
+  flex: 0 0 auto; /* Prevent items from shrinking */
+  background: #eef7ff;
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.hourly-time {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.hourly-weather-icon {
+  width: 60px;
+  height: 60px;
+}
+
+.hourly-temp {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+  margin-top: 5px;
+}
+.forecast-container {
+  margin-top: 30px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.forecast-title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #004466;
+}
+
+/* Forecast cards layout */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+}
+
+.forecast-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px);
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.forecast-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Inside each card */
+.forecast-day {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #003366;
+}
+
+.forecast-icon {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 8px;
+}
+
+.forecast-temp {
+  font-size: 1rem;
+}
+
+.forecast-temp .max {
+  font-weight: bold;
+  color: #d9534f; 
+  margin-right: 5px;
+}
+
+.forecast-temp .min {
+  color: #0275d8; 
+}
